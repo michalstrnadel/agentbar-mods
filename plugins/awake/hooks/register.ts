@@ -322,10 +322,10 @@ export function report(now: number): string {
   const lines: string[] = []
   if (S.hold) {
     const pid = S.hold.pid ? `, pid ${S.hold.pid}` : ''
-    lines.push(`awake: holding since ${clock(S.hold.since)}${pid} — ${S.want.why}`)
+    lines.push(`holding since ${clock(S.hold.since)}${pid} — ${S.want.why}`)
     if (S.want.until !== undefined) lines.push(`  lets go at ${clock(S.want.until)} if nobody answers`)
   } else {
-    lines.push(p && p.kind === 'none' ? `awake: cannot hold here — ${p.why}` : 'awake: not holding — the machine sleeps as usual')
+    lines.push(p && p.kind === 'none' ? `cannot hold here — ${p.why}` : 'not holding — the machine sleeps as usual')
   }
   if (S.lastEnd) lines.push(`  last hold: ${S.lastEnd}`)
   lines.push(`  how: ${how}`)
@@ -372,7 +372,7 @@ export const register: Register = (on, options) => {
   }).catch(($, e, next) => next(e))
 
   on('command.run', { command: 'awake' }, async ($, e) => ({
-    text: await onCommand($).catch(() => 'awake: could not read its own state'),
+    text: await onCommand($).catch(() => 'could not read its own state'),
     isTextDisplayOnly: true as const,
   }))
 }

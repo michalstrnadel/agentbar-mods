@@ -48,6 +48,8 @@
 - **The Agent Arena** ranks every agent by agent time and shows its turns. An agent with fewer than 10 turns is listed, not ranked. There is a winner only when there is a rival to beat.
 - **The span is said out loud.** If your oldest transcript is from October, the card says "since 14 Oct" rather than passing ten weeks off as a year. Claude Code deletes transcripts after 30 days unless `cleanupPeriodDays` says otherwise, so raise it if you want a full year next December.
 
+`/wrapped demo` (with `month` or `week` if you like) draws the same card from a made-up sample: Claude, Codex and Gemini across projects called api-server, web and docs. The header says `SAMPLE`, the numbers come from a fixed seed so it looks the same every time, and it reads nothing on this machine, not a transcript, the store or an environment variable. It is there for screenshots and for seeing the card before your own year has anything in it. `demo` does not combine with `share`.
+
 `/wrapped share` copies the card as plain text and saves it as an SVG in `~/Downloads` (or `~/`), then prints the path. Project names become "Project A", "Project B" in what it copies and saves. Add `--names` to keep them.
 
 ## Install

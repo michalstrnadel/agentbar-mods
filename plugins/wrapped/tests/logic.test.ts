@@ -3,6 +3,7 @@ import { describe, expect, test } from 'claude-code/testing'
 import { at, claudeTurn, codexRollout, daily, geminiChat, historyLine, ranged } from './world'
 import { MAX_GAP, claudeScanner, codexScanner, eachLine, geminiSummary, hash, historySessions, joined, utf8Length } from '../hooks/scan.js'
 import { MIN_TURNS, arena, make, shareSafe, windowOf } from '../hooks/stats.js'
+import { demoSessions } from '../hooks/demo.js'
 import { MAX_WIDTH, MIN_WIDTH, big, card, paint, spark, svg, text, verdict } from '../hooks/card.js'
 
 const Z = 0 // the tests pin the clock to UTC
@@ -267,3 +268,25 @@ describe('the card', () => {
 
 void joined
 void daily
+
+describe('the demo sample', () => {
+  test('the same window gives the same sessions, all inside it, from three vendors and more', () => {
+    const win = windowOf('month', NOW, Z)
+    const a = demoSessions(win, Z)
+    expect(demoSessions(win, Z)).toEqual(a)
+    expect(a.length).toBeGreaterThan(20)
+    for (const s of a) for (const [x, y] of s.spans) { expect(x).toBeGreaterThanOrEqual(win.start); expect(y).toBeGreaterThan(x) }
+    const agents = new Set(a.map(s => s.agent))
+    for (const id of ['claude', 'codex', 'gemini']) expect(agents.has(id)).toBe(true)
+    for (const id of agents) expect(['claude', 'codex', 'gemini', 'cursor']).toContain(id)
+    for (const s of a) expect(['api-server', 'web', 'docs']).toContain(s.project)
+  })
+
+  test('a year of it crowns a winner over a real rival', () => {
+    const win = windowOf('year', NOW, Z)
+    const w = make(demoSessions(win, Z), win, Z)
+    expect(w.arena.winner?.name).toBe('Claude')
+    expect(w.arena.ranked.map(e => e.name)).toEqual(['Claude', 'Codex', 'Gemini'])
+    expect(w.partial).toBe(false)
+  })
+})

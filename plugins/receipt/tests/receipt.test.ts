@@ -2,7 +2,7 @@ import { describe, expect, test } from 'claude-code/testing'
 
 import { HOME, NOW, ROOT, SESSION, ledgerLine, outputRow, rowsOf, textOf, worldOf } from './world'
 import { WIDTH, dayKey, slip } from '../hooks/receipt.js'
-import { dayOf } from '../hooks/register.js'
+import { dayOf, parseOutput } from '../hooks/register.js'
 
 const NOW_S = Math.floor(NOW / 1000)
 const TODAY = `${ROOT}/receipt.d/${dayKey(NOW_S)}.jsonl`
@@ -334,5 +334,14 @@ describe('/receipt', () => {
     on('ui.render', { component: 'CommandOutput' }, () => ({ type: 'Text', children: ['beneath'] }) as never)
     await $.session.start(SESSION)
     expect(textOf(await $.ui.render(outputRow('cost', 'Total: $1') as never))).toBe('beneath')
+  })
+})
+
+describe('the drawing reads its own output back', () => {
+  // Claude Code 2.1.339 hands the render hook the output with the plugin's name in front.
+  test('with or without the host name in front', () => {
+    expect(parseOutput('```\nA\nB\n```')).toEqual(['A', 'B'])
+    expect(parseOutput('receipt: ```\nA\nB\n```')).toEqual(['A', 'B'])
+    expect(parseOutput('not a slip')).toBeNull()
   })
 })

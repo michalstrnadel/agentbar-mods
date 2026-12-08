@@ -203,6 +203,67 @@ describe('/wrapped', () => {
   })
 })
 
+describe('/wrapped demo', () => {
+  test('a made-up sample, marked SAMPLE, with every vendor in the arena and a winner', async ($, on) => {
+    worldOf(on)
+    await $.session.start(SESSION)
+    const { card } = await run($, 'demo')
+    expect(card.split('\n')[0]).toContain('AGENT WRAPPED · SAMPLE')
+    expect(card).toMatch(/◆ Claude +█/)
+    expect(card).toMatch(/ Codex +█/)
+    expect(card).toMatch(/ Gemini +█/)
+    expect(card).toMatch(/Claude takes \d{4}: /)
+    expect(card).toContain('api-server')
+    expect(card).toContain('web')
+    expect(card).not.toContain('A quiet year.')
+  })
+
+  test('reads nothing on the machine and writes nothing, even with transcripts there', async ($, on) => {
+    const world = worldOf(on, { files: FLEET })
+    await $.session.start(SESSION)
+    const { card } = await run($, 'demo month')
+    expect(world.reads).toEqual([])
+    expect(world.writes).toEqual([])
+    expect(world.copies).toEqual([])
+    expect(card).not.toContain('engine') // the real project on this machine
+    expect(card).toContain('api-server')
+  })
+
+  test('combines with month and week, in either order', async ($, on) => {
+    worldOf(on)
+    await $.session.start(SESSION)
+    expect((await run($, 'month demo')).card.split('\n')[0]).toContain('AGENT WRAPPED · YOUR MONTH · SAMPLE')
+    expect((await run($, 'demo week')).card.split('\n')[0]).toContain('AGENT WRAPPED · YOUR WEEK · SAMPLE')
+  })
+
+  test('the same sample every time, every line 76 wide', async ($, on) => {
+    worldOf(on)
+    await $.session.start(SESSION)
+    const first = await run($, 'demo')
+    const second = await run($, 'demo')
+    expect(second.card).toBe(first.card)
+    expect(first.card.split('\n').every((l: string) => [...l].length === 76)).toBe(true)
+  })
+
+  test('is not for sharing: demo share is refused and nothing is written', async ($, on) => {
+    const world = worldOf(on)
+    await $.session.start(SESSION)
+    const r = await $.command.run({ command: 'wrapped', args: 'demo share' })
+    expect(r.text).toContain('Usage: /wrapped')
+    expect(world.writes).toEqual([])
+    expect(world.copies).toEqual([])
+  })
+
+  test('the sample is drawn in colour like a real card', async ($, on) => {
+    worldOf(on)
+    await $.session.start(SESSION)
+    const r = await $.command.run({ command: 'wrapped', args: 'demo week' })
+    const colors = colorsOf(await $.ui.render(outputRow('wrapped', r.text!) as never))
+    expect(colors).toContain('#D97757') // Claude
+    expect(colors).toContain('#8FA8FF') // Codex
+  })
+})
+
 describe('the card in colour', () => {
   test('draws the card it printed, each agent in its colour', async ($, on) => {
     worldOf(on, { files: FLEET })
@@ -214,6 +275,15 @@ describe('the card in colour', () => {
     const colors = colorsOf(tree)
     expect(colors).toContain('#D97757') // Claude
     expect(colors).toContain('#8FA8FF') // Codex
+  })
+
+  test('draws the card when the row comes back under the plugin name', async ($, on) => {
+    worldOf(on)
+    await $.session.start(SESSION)
+    const r = await $.command.run({ command: 'wrapped', args: 'demo week' })
+    const tree = await $.ui.render(outputRow('wrapped', `wrapped: ${r.text!}`) as never)
+    expect(textOf(tree)).toBe(parseOutput(r.text)!.card.split('\n').join(''))
+    expect(colorsOf(tree)).toContain('#D97757')
   })
 
   test("another command's output is left as it was", async ($, on) => {

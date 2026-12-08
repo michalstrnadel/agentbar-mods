@@ -23,6 +23,7 @@
 import { basename, claudeScanner, codexScanner, eachLine, geminiSummary, historySessions } from './scan.js'
 import { make, shareSafe, windowOf } from './stats.js'
 import { card, paint, svg, text } from './card.js'
+import { demoSessions } from './demo.js'
 
 export const COMMAND = 'wrapped'
 const CACHE_KEY = 'summaries-v1'
@@ -33,8 +34,9 @@ const GEMINI_MAX = 32 * 1024 * 1024 // a chat log is one JSON value: read whole 
 const FENCE = '```'
 
 const USAGE = [
-  'Usage: /wrapped [year|month|week] [share] [--names]',
+  'Usage: /wrapped [year|month|week] [demo | share [--names]]',
   '  year    since 1 January (the default); month and week end today',
+  '  demo    a made-up sample card, marked SAMPLE; reads nothing from this machine',
   '  share   copy the card as text and save it as an SVG; project names hidden',
   '  --names keep project names in what share copies and saves',
 ].join('\n')
@@ -42,11 +44,12 @@ const USAGE = [
 // ---- Arguments -------------------------------------------------------------------
 
 export const parseArgs = (args) => {
-  const out = { range: 'year', share: false, names: false, bad: '' }
+  const out = { range: 'year', share: false, names: false, demo: false, bad: '' }
   for (const raw of String(args || '').trim().split(/\s+/).filter(Boolean)) {
     const w = raw.toLowerCase()
     if (w === 'year' || w === 'month' || w === 'week') out.range = w
     else if (w === 'share') out.share = true
+    else if (w === 'demo' || w === 'sample') out.demo = true
     else if (w === '--names' || w === 'names') out.names = true
     else if (!out.bad) out.bad = raw
   }
@@ -292,20 +295,26 @@ async function share($, w, names, width) {
 /** What the transcript keeps: the card in a fence, any notes under it. */
 export const output = (cardText, notes = []) => [FENCE, cardText, FENCE, ...notes].join('\n')
 
-/** Back from `output`: the card and the notes. */
+/**
+ * Back from `output`: the card and the notes. The row's text may come back under
+ * the plugin's name ("wrapped: ```…", Claude Code 2.1.339), so a leading name is
+ * allowed.
+ */
 export const parseOutput = (s) => {
-  const m = /^```\n([\s\S]*?)\n```(?:\n([\s\S]*))?$/.exec(String(s))
+  const m = /^(?:[\w@.-]{1,64}: )?```\n([\s\S]*?)\n```(?:\n([\s\S]*))?$/.exec(String(s))
   return m ? { card: m[1], notes: m[2] ? m[2].split('\n') : [] } : null
 }
 
 async function run($, e) {
   const args = parseArgs(e.args)
   if (args.bad) return { text: `Unknown option: ${args.bad}\n${USAGE}`, isTextDisplayOnly: true }
+  if (args.demo && args.share) return { text: `demo draws a sample to look at; share is for your own card.\n${USAGE}`, isTextDisplayOnly: true }
   const columns = e.presentation && e.presentation.columns > 0 ? e.presentation.columns : 80
   const width = columns - 4
   const now = Math.floor((await $.clock.now()) / 1000)
   const win = windowOf(args.range, now)
-  const w = make(await sessions($, win), win)
+  // demo: a made-up span, and not one file, store or env value read for it.
+  const w = args.demo ? { ...make(demoSessions(win), win), sample: true } : make(await sessions($, win), win)
   const lines = card(w, { width })
   const notes = args.share ? await share($, w, args.names, width) : []
   return { text: output(text(lines), notes), isTextDisplayOnly: true }
@@ -337,7 +346,7 @@ export function register(on) {
       await $.command.register({
         name: COMMAND,
         description: 'Your year with every coding agent, from local files: Claude vs Codex vs Gemini',
-        argumentHint: '[year|month|week] [share] [--names]',
+        argumentHint: '[year|month|week] [demo | share [--names]]',
       })
     } catch { /* the session goes on without the command */ }
     return r

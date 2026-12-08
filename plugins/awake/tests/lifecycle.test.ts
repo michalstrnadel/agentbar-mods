@@ -13,7 +13,7 @@ describe('the hold follows the session', () => {
 
     await $.session.state({ status: 'busy' })
     expect(world.opens).toEqual([['/bin/sh', '-c', 'exec /usr/bin/caffeinate -i -w "$PPID"']])
-    expect(await awake($)).toContain('awake: holding since')
+    expect(await awake($)).toContain('holding since')
 
     // A burst of busy (a background agent, a reload re-raising it) opens nothing more.
     await $.session.state({ status: 'busy' })

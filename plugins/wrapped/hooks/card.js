@@ -102,7 +102,7 @@ export function card(w, opts = {}) {
     out.push('╰' + '─'.repeat(Math.max(1, W - r.length - 1)) + r)
   }
 
-  const title = w.range === 'year' ? 'AGENT WRAPPED' : `AGENT WRAPPED · YOUR ${w.range.toUpperCase()}`
+  const title = (w.range === 'year' ? 'AGENT WRAPPED' : `AGENT WRAPPED · YOUR ${w.range.toUpperCase()}`) + (w.sample ? ' · SAMPLE' : '')
   top(title, spanLine(w, zone))
 
   if (w.sessions === 0 || (w.agentSeconds === 0 && w.prompts === 0)) {

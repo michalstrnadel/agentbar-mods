@@ -236,7 +236,7 @@ async function run($, e) {
 // ---- Drawing: the slip, monospaced, as printed --------------------------------------------
 
 export const parseOutput = (s) => {
-  const m = /^```\n([\s\S]*?)\n```$/.exec(String(s))
+  const m = /^(?:[\w@.-]{1,64}: )?```\n([\s\S]*?)\n```$/.exec(String(s))
   return m ? m[1].split('\n') : null
 }
 
