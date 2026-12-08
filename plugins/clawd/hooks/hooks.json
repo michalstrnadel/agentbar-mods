@@ -1,0 +1,4 @@
+{
+  "description": "clawd: a pane with Clawd acting out the session, and a one-line fallback in the status line. Observe-only: every hook returns next()'s result.",
+  "modules": ["./register.js"]
+}

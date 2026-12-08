@@ -1,0 +1,45 @@
+{
+  "name": "clawd",
+  "version": "0.1.0",
+  "description": "Clawd the crab, AgentBar's mascot, in a pane beside the chat, acting out what the session is doing: thinking, editing, running tests, waiting on you, done. With AgentBar, the busiest of all your agents' sessions.",
+  "author": { "name": "Michal Strnadel" },
+  "homepage": "https://github.com/michalstrnadel/agentbar-mods",
+  "repository": "https://github.com/michalstrnadel/agentbar-mods",
+  "license": "MIT",
+  "keywords": ["mods", "agentbar", "mascot", "pane", "pixel-art", "status", "multi-agent"],
+  "userConfig": {
+    "watch": {
+      "type": "string",
+      "title": "Whose work Clawd acts out",
+      "options": ["this", "all"],
+      "default": "this",
+      "description": "this: this session. all: the busiest session of any agent AgentBar sees (Claude, Codex, Gemini, Cursor…), read from ~/.agentbar/state.d; this session when there is none."
+    },
+    "status_line": {
+      "type": "string",
+      "title": "One-line crab in the status line",
+      "options": ["fallback", "always", "never"],
+      "default": "fallback",
+      "description": "fallback: only while the pane is not on screen (closed, or the terminal too narrow for it). always: as well as the pane. never: pane only."
+    },
+    "open_at_start": {
+      "type": "boolean",
+      "title": "Open the pane when a session starts",
+      "default": false,
+      "description": "Off (default), the pane opens on /clawd: nothing that stays appears on its own. On, it opens at session start once the terminal is 144 columns wide."
+    },
+    "animate": {
+      "type": "boolean",
+      "title": "Animate",
+      "default": true,
+      "description": "Off, each scene is one still picture and no frame timer runs."
+    },
+    "colors": {
+      "type": "string",
+      "title": "Colours",
+      "options": ["auto", "truecolor", "256"],
+      "default": "auto",
+      "description": "auto: 24-bit where COLORTERM says the terminal has it (Warp, iTerm), else the nearest 256 colours (Terminal.app)."
+    }
+  }
+}

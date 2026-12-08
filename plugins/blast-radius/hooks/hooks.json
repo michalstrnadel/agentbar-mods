@@ -1,0 +1,4 @@
+{
+  "description": "blast-radius: chips above the permission prompt and under rows that ran unasked. Observe-only: tool.check returns next()'s verdict untouched.",
+  "modules": ["./register.js"]
+}

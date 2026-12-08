@@ -1,0 +1,7 @@
+{
+  "hooks": ["session.start", "session.end", "session.state", "session.compact", "turn.start", "turn.complete",
+            "tool.call", "command.run", "ui.close", "ui.render"],
+  "calls": ["clock.every", "clock.now", "command.register", "env.get", "fs.list", "fs.read",
+            "ui.close", "ui.invalidate", "ui.open", "ui.panes", "ui.resolve", "ui.status"],
+  "env": ["AGENTBAR_HOME", "COLORTERM", "HOME"]
+}

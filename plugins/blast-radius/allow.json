@@ -1,0 +1,5 @@
+{
+  "hooks": ["session.start", "tool.check", "ui.render"],
+  "calls": ["env.get", "session.cwd", "ui.resolve", "ui.invalidate"],
+  "env": ["HOME"]
+}
