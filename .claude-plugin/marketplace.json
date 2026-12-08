@@ -1,0 +1,15 @@
+{
+  "name": "agentbar-mods",
+  "description": "Claude Code mods from AgentBar that see every coding agent on your machine, not just this Claude session. They show, they never answer.",
+  "owner": { "name": "Michal Strnadel", "url": "https://github.com/michalstrnadel" },
+  "plugins": [
+    { "name": "fleet", "source": "./plugins/fleet", "description": "One line above the prompt when another agent (Claude, Codex, Gemini, Cursor, Copilot…) waits on you or just finished, with a Jump button.", "version": "0.1.0" },
+    { "name": "wrapped", "source": "./plugins/wrapped", "description": "/wrapped: your year with every coding agent, from local transcripts. Claude vs Codex vs Gemini in the Agent Arena, and a card worth sharing.", "version": "0.1.0" },
+    { "name": "collision-radar", "source": "./plugins/collision-radar", "description": "A band when another agent, of any vendor, is editing the file or git tree this session is working in. Shows, never blocks.", "version": "0.1.0" },
+    { "name": "awake", "source": "./plugins/awake", "description": "Keeps the computer awake while an agent is working and lets it sleep the moment the turn ends, even if the session dies.", "version": "0.1.0" },
+    { "name": "blast-radius", "source": "./plugins/blast-radius", "description": "Chips above the prompt saying where the next command reaches: outside the repo, the network, secrets, history rewrites. Informs, never holds.", "version": "0.1.0" },
+    { "name": "forecast", "source": "./plugins/forecast", "description": "A status line that says when your rate limit runs out at the current pace, not just how much is left.", "version": "0.1.0" },
+    { "name": "clawd", "source": "./plugins/clawd", "description": "Clawd the crab lives in a pane beside the chat and acts out what the session is doing.", "version": "0.1.0" },
+    { "name": "receipt", "source": "./plugins/receipt", "description": "/receipt: a till receipt of everything Claude Code allowed or refused without asking you today.", "version": "0.1.0" }
+  ]
+}
