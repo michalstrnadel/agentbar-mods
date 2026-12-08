@@ -1,0 +1,27 @@
+{
+  "name": "forecast",
+  "version": "0.1.0",
+  "description": "A status line that says when your Claude rate limit runs out at the pace you're going: '5h limit 64% · runs out ~16:40 at this pace', or that it lasts past the reset. From Claude Code's own rate_limits, no network.",
+  "author": {
+    "name": "Michal Strnadel"
+  },
+  "homepage": "https://github.com/michalstrnadel/agentbar-mods",
+  "repository": "https://github.com/michalstrnadel/agentbar-mods",
+  "license": "MIT",
+  "keywords": ["mods", "agentbar", "rate-limit", "usage", "statusline", "forecast", "cost"],
+  "userConfig": {
+    "cost": {
+      "type": "string",
+      "title": "Show the session's cost",
+      "description": "auto: only when there are no rate limits to show (an API key). always, or never.",
+      "options": ["auto", "always", "never"],
+      "default": "auto"
+    },
+    "budget": {
+      "type": "string",
+      "title": "Session budget in dollars",
+      "description": "Say so in the line once this session's estimated cost reaches it, e.g. 5 or 2.50. Empty: off. It never stops anything.",
+      "default": ""
+    }
+  }
+}

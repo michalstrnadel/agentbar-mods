@@ -1,0 +1,5 @@
+{
+  "hooks": ["session.start", "session.measure"],
+  "calls": ["clock.every", "clock.now", "session.usage", "store.get", "store.set", "ui.status"],
+  "env": []
+}

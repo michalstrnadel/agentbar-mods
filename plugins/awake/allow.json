@@ -1,0 +1,6 @@
+{
+  "hooks": ["session.start", "session.state", "session.end", "command.run"],
+  "calls": ["clock.after", "clock.every", "clock.now", "command.register", "env.get", "fs.exists", "fs.list", "fs.read",
+            "process.open", "process.read", "process.close", "process.spawn", "session.id", "session.machine", "ui.status"],
+  "env": ["AGENTBAR_HOME", "HOME"]
+}

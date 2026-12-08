@@ -1,0 +1,32 @@
+{
+  "name": "awake",
+  "version": "0.1.0",
+  "description": "Keeps the computer awake while Claude works and lets it sleep the moment the turn ends. The hold is tied to Claude Code's own process, so a crash can't leave the machine awake. macOS and Linux.",
+  "author": {
+    "name": "Michal Strnadel"
+  },
+  "homepage": "https://github.com/michalstrnadel/agentbar-mods",
+  "repository": "https://github.com/michalstrnadel/agentbar-mods",
+  "license": "MIT",
+  "keywords": ["mods", "agentbar", "caffeinate", "sleep", "keep-awake", "systemd-inhibit"],
+  "userConfig": {
+    "anyAgent": {
+      "type": "boolean",
+      "title": "Stay awake while any agent works",
+      "description": "Also hold while Codex, Gemini, Cursor or any other agent on this machine works, as AgentBar's hooks report it in ~/.agentbar/state.d. Off by default.",
+      "default": false
+    },
+    "keepDisplayOn": {
+      "type": "boolean",
+      "title": "Keep the display on too",
+      "description": "macOS: caffeinate -d as well, so the screen does not sleep while the hold lasts. Off by default.",
+      "default": false
+    },
+    "showStatus": {
+      "type": "boolean",
+      "title": "Show a status line while holding",
+      "description": "One line in the footer while the machine is held awake. Off by default; /awake always tells.",
+      "default": false
+    }
+  }
+}
