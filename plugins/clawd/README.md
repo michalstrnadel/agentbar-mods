@@ -1,6 +1,6 @@
 # clawd
 
-Clawd the crab, AgentBar's mascot, lives in a pane beside the chat and acts out what the session is doing.
+Clawd the crab, the community mascot of Claude, lives in a pane beside the chat and acts out what the session is doing.
 
 ## What it shows
 

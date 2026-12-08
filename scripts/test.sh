@@ -35,7 +35,7 @@ for m in "${mods[@]}"; do
       return lines.flatMap(line => {
         const rest = line.slice(line.indexOf(` ${label}: `) + label.length + 3);
         if (rest.trim() === "nothing") return [];
-        return rest.replace(/\([^)]*\)/g, "").split(",").map(s => s.trim()).filter(Boolean);
+        return rest.replace(/\([^)]*\)/g, "").replace(/\{[^}]*\}/g, "").split(",").map(s => s.trim()).filter(Boolean);
       });
     };
     const report = (what, got, allowed, strip) => {
