@@ -1,0 +1,5 @@
+{
+  "hooks": ["session.start", "command.run", "ui.render"],
+  "calls": ["clock.now", "command.register", "env.get", "fs.exists", "fs.list", "fs.read", "fs.stat", "fs.write", "store.get", "store.set", "ui.copy", "ui.resolve"],
+  "env": ["AGENTBAR_HOME", "CLAUDE_CONFIG_DIR", "CODEX_HOME", "HOME"]
+}

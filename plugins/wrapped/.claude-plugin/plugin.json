@@ -1,0 +1,10 @@
+{
+  "name": "wrapped",
+  "version": "0.1.0",
+  "description": "/wrapped: your year with every coding agent, from local transcripts. Claude vs Codex vs Gemini in the Agent Arena, and a card worth sharing.",
+  "author": { "name": "Michal Strnadel" },
+  "homepage": "https://github.com/michalstrnadel/agentbar-mods",
+  "repository": "https://github.com/michalstrnadel/agentbar-mods",
+  "license": "MIT",
+  "keywords": ["mods", "wrapped", "stats", "year-in-review", "codex", "gemini", "agentbar"]
+}

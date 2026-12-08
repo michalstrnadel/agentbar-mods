@@ -1,0 +1,4 @@
+{
+  "description": "receipt: observe-only tool.check and tool.call hooks that log what Claude Code decided without asking, and the /receipt command that prints it.",
+  "modules": ["./register.js"]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "receipt",
+  "version": "0.1.0",
+  "description": "/receipt: a till receipt of everything Claude Code allowed or refused without asking you today, and who decided each one.",
+  "author": { "name": "Michal Strnadel" },
+  "homepage": "https://github.com/michalstrnadel/agentbar-mods",
+  "repository": "https://github.com/michalstrnadel/agentbar-mods",
+  "license": "MIT",
+  "keywords": ["mods", "receipt", "permissions", "audit", "agentbar"]
+}

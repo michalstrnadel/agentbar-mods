@@ -1,0 +1,4 @@
+{
+  "description": "wrapped: the /wrapped command and the colour drawing of its card. Reads local transcripts on demand; answers nothing.",
+  "modules": ["./register.js"]
+}
