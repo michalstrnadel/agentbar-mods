@@ -1,6 +1,6 @@
 {
   "name": "blast-radius",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Says where a command reaches while Claude Code asks you about it: outside the repo, the network, secrets, a force push, a delete, sudo. Informs, never holds or answers a call.",
   "author": { "name": "Michal Strnadel" },
   "homepage": "https://github.com/michalstrnadel/agentbar-mods",

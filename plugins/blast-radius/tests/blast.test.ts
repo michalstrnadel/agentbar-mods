@@ -66,6 +66,17 @@ describe('BlastRadiusTests.swift, ported', () => {
     expect(kinds('cp a.txt /tmp/a.txt')).toEqual([])
   })
 
+  test('a credential named without a slash is still one', () => {
+    expect(kinds('cat .env')).toEqual(['secrets'])
+    expect(kinds('cat .env.local')).toContain('secrets')
+    expect(kinds('cp id_rsa backup')).toContain('secrets')
+    expect(kinds('cat credentials.json')).toContain('secrets')
+    expect(kinds('git credential fill')).toEqual([])
+    expect(kinds('echo credentials')).toEqual([])
+    expect(kinds('cat README.md')).toEqual([])
+    expect(kinds('export FOO=.env')).toEqual([])
+  })
+
   test('an agent editing its own leash is high', () => {
     expect(kinds('cat ok > ~/.claude/settings.json')).toContain('agentConfig')
     const chips = tool('Edit', { file_path: '/Users/someone/.claude/settings.json', old_string: 'a', new_string: 'b' })

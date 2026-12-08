@@ -364,9 +364,19 @@ const segmentChips = (words, afterPipe, cwd, home) => {
   else if (name === "eval" || name === "osascript") found.push(chip("inlineCode", name));
 
   for (const word of args) {
-    if (looksLikePath(word) && !word.startsWith("-")) found.push(...pathChips(word, cwd, home));
+    if (word.startsWith("-")) continue;
+    if (looksLikePath(word)) found.push(...pathChips(word, cwd, home));
+    // `cat .env` names a credential in the working folder without a slash (AgentBar 1.68.2).
+    else if (isSecretName(word)) found.push(chip("secrets"));
   }
   return found;
+};
+
+/** A bare file name that names a credential: `.env`, `id_rsa`, `server.pem`, `credentials.json`. */
+export const isSecretName = (word) => {
+  if (!word || word.includes("=") || !(word.includes(".") || word.startsWith("id_"))) return false;
+  const probe = "/" + word;
+  return SECRET_PATHS.some((p) => probe.includes(p));
 };
 
 export const commandChips = (command, cwd, home) => {
