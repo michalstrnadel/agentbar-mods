@@ -1,0 +1,4 @@
+{
+  "description": "fleet: one line above the prompt while another agent session waits on you or just finished.",
+  "modules": ["./register.ts"]
+}

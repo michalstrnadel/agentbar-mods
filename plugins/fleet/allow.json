@@ -1,0 +1,6 @@
+{
+  "hooks": ["session.start", "prompt.submit", "tool.call", "turn.complete", "session.end", "ui.render"],
+  "calls": ["clock.every", "clock.now", "env.get", "fs.exists", "fs.list", "fs.read", "fs.remove", "fs.rename", "fs.write",
+            "process.run", "session.cwd", "session.id", "ui.invalidate", "ui.resolve"],
+  "env": ["AGENTBAR_HOME", "HOME"]
+}

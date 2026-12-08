@@ -1,0 +1,24 @@
+{
+  "name": "fleet",
+  "version": "0.1.0",
+  "description": "One line above the prompt while another agent session needs you: Claude, Codex, Gemini, Cursor, Copilot and the rest waiting on an approval or a question, or just finished. Shows, never answers.",
+  "author": { "name": "Michal Strnadel" },
+  "homepage": "https://github.com/michalstrnadel/agentbar-mods",
+  "repository": "https://github.com/michalstrnadel/agentbar-mods",
+  "license": "MIT",
+  "keywords": ["mods", "agentbar", "band", "multi-agent", "codex", "gemini", "status"],
+  "userConfig": {
+    "band": {
+      "type": "boolean",
+      "title": "Show the band",
+      "default": true,
+      "description": "Draw the line above the prompt. Off, this session still keeps its heartbeat so other sessions running fleet see it."
+    },
+    "finished": {
+      "type": "boolean",
+      "title": "Show finished sessions",
+      "default": true,
+      "description": "Also show a session that finished or failed in the last two minutes, not only one that waits on you."
+    }
+  }
+}

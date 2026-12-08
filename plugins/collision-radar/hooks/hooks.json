@@ -1,0 +1,4 @@
+{
+  "description": "collision-radar: a band while another live agent session edits the same file, or works in the same git tree, as this one.",
+  "modules": ["./register.ts"]
+}

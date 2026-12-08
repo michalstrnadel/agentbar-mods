@@ -1,0 +1,24 @@
+{
+  "name": "collision-radar",
+  "version": "0.1.0",
+  "description": "A line above the prompt while another agent session, of any vendor, is editing a file this session edited or works in the same git tree. Shows, never blocks.",
+  "author": { "name": "Michal Strnadel" },
+  "homepage": "https://github.com/michalstrnadel/agentbar-mods",
+  "repository": "https://github.com/michalstrnadel/agentbar-mods",
+  "license": "MIT",
+  "keywords": ["mods", "agentbar", "collision", "multi-agent", "worktree", "codex", "gemini"],
+  "userConfig": {
+    "band": {
+      "type": "boolean",
+      "title": "Show the band",
+      "default": true,
+      "description": "Draw the line above the prompt. Off, this session still keeps its heartbeat so other sessions running collision-radar see its edits."
+    },
+    "trees": {
+      "type": "boolean",
+      "title": "Show shared working trees",
+      "default": true,
+      "description": "Also say when another session works in the same git working tree, not only when it edits the same file."
+    }
+  }
+}
